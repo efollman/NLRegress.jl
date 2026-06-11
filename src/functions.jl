@@ -22,8 +22,13 @@ function gradient_descent(lossfun::Function, X₀::Vector, γ::AbstractFloat, N:
     return X
 end
 
-function makieNL(X::RealVector,Y::RealVector,f::Function,γ::Real,iter::Integer,b₀::RealVector,anim::Bool)
+function makieNL(X::Vector{<:Real},Y::Vector{<:Real},f::Function,γ::Real,iter::Integer,b₀::Vector{<:Real}, anim::Bool)
 
+    X = Vector{Float64}(X)
+    Y = Vector{Float64}(Y)
+    γ = Float64(γ)
+    iter = UInt(iter)
+    b₀ = Vector{Float64}(b₀)
     #Reproccessing
 
     
